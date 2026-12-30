@@ -12,6 +12,7 @@ import yaml
 
 import benny
 import workflows
+import policy
 from adapt import DESCRIPTIONS, LIMITS, adapt
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -148,7 +149,7 @@ def report(lock, output, names, links):
         "", "## 当前范围", "",
         "本报告记录静态转换结果。安装、客户端实际调用和外部依赖验证另行进行。",
         "poteto-mode 使用原版插件标志和黄色界面配置，具体显示取决于客户端。技能正文保留英文，使用 `$技能名` 调用。",
-        f"已生成 {lock['counts']['playbooks']} 个[工作流程](../skills/poteto-mode/SKILL.md#playbooks)和 {lock['counts']['agents']} 个[代理配置](../agents/)。详见[工作流程说明](workflows.zh-CN.md)。",
+        f"已生成 {sum('/playbooks/' in p for p in output)} 个[工作流程](../skills/poteto-mode/SKILL.md#playbooks)和 {lock['counts']['agents']} 个[代理配置](../agents/)。详见[工作流程说明](workflows.zh-CN.md)。",
         "代理未固定模型。没有授权、没有委派工具或缺少独立环境时，明确报告缺口。顺序处理不能替代独立验收。",
         "提供 [GitHub PR 监听器](../skills/poteto-mode/tools/watch-pr.ts) 和[工作树审计工具](../skills/poteto-mode/tools/worktree-audit.ts)。按需运行，不创建定时任务。",
         "[Benny](../automations/benny/README.md) 包含 3 个独立配套技能及 2 份提示模板，默认关闭。未注册 Slack 触发器或启用外部操作。",
@@ -172,6 +173,7 @@ def build(root):
     workflows.render_guides(root, output, command_pattern(names))
     benny.render(root, lock, output)
     links = validate(output, names)
+    output[policy.REPORT] = policy.coverage(lock, output)
     output[REPORT] = report(lock, output, names, links)
     manifest = {"source": lock["commit"], "files": {p: digest(data) for p, data in output.items()}}
     output[MANIFEST] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()

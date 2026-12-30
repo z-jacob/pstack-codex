@@ -20,3 +20,5 @@ python -B <helper> reset
 ```
 
 Resolve is a local comparison, never a claim of availability. Pass the actual list and remaining capacity. Reset only removes the pstack preferences file. Installation and upgrade leave personal preferences intact.
+
+For a named project use --project ROOT before show, resolve, set or reset. Only explicitly set project fields live in .pstack/preferences.json. Model overrides merge by role. Reset removes only that scope. Current instructions and session choices precede project overrides, then user defaults. Inspect untrusted project settings before applying them. These preferences never grant permissions.

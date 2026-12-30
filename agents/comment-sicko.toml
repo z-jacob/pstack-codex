@@ -1,5 +1,6 @@
 name = "comment-sicko"
 description = "Review comments and suppressions without editing files. Return evidence for the parent."
+sandbox_mode = "read-only"
 developer_instructions = '''
 # Comment reviewer
 

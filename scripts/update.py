@@ -10,6 +10,7 @@ from urllib.request import urlopen
 import zipfile
 
 import convert
+import policy
 from storage import checked_relative, fingerprint, safe, transaction, write_files
 from validate import check_project, inventory
 
@@ -18,7 +19,7 @@ REPO = "https://github.com/cursor/plugins"
 ZIP = "https://codeload.github.com/cursor/plugins/zip/"
 LIMIT = 128 * 1024 * 1024
 EXTRAS = {"scripts/generate-pstack-harness-trees.mjs", "scripts/check-pstack-docs.mjs"}
-TARGETS = ("upstream", "upstream.lock.json", "LICENSE", *convert.TREES, convert.REPORT, convert.MANIFEST)
+TARGETS = ("upstream", "upstream.lock.json", "LICENSE", *convert.TREES, convert.REPORT, policy.REPORT, convert.MANIFEST)
 
 
 def snapshot(data, commit=None):
@@ -87,6 +88,7 @@ def verify_current(root):
         raise ValueError("Preserving modified license")
     actual = {f"{d}/{p}": h for d in convert.TREES for p, h in inventory(safe(root, d)).items()}
     actual[convert.REPORT] = fingerprint(safe(root, convert.REPORT))
+    actual[policy.REPORT] = fingerprint(safe(root, policy.REPORT))
     if actual != old["files"]:
         raise ValueError("Preserving modified, missing or extra generated files")
     return lock

@@ -1,13 +1,13 @@
 # Codex 技能转换报告
 
 基于 [pstack 0.15.51](https://github.com/cursor/plugins/tree/21a2ea88a5d73022a8f8079f6a710399e343113b/pstack)，共生成 60 个技能。
-已检查 269 处本地 Markdown 链接。59 个技能保留显式调用策略，其余沿用 Codex 默认触发方式。
+已检查 277 处本地 Markdown 链接。59 个技能保留显式调用策略，其余沿用 Codex 默认触发方式。
 
 ## 当前范围
 
 本报告记录静态转换结果。安装、客户端实际调用和外部依赖验证另行进行。
 poteto-mode 使用原版插件标志和黄色界面配置，具体显示取决于客户端。技能正文保留英文，使用 `$技能名` 调用。
-已生成 22 个[工作流程](../skills/poteto-mode/SKILL.md#playbooks)和 2 个[代理配置](../agents/)。详见[工作流程说明](workflows.zh-CN.md)。
+已生成 23 个[工作流程](../skills/poteto-mode/SKILL.md#playbooks)和 2 个[代理配置](../agents/)。详见[工作流程说明](workflows.zh-CN.md)。
 代理未固定模型。没有授权、没有委派工具或缺少独立环境时，明确报告缺口。顺序处理不能替代独立验收。
 提供 [GitHub PR 监听器](../skills/poteto-mode/tools/watch-pr.ts) 和[工作树审计工具](../skills/poteto-mode/tools/worktree-audit.ts)。按需运行，不创建定时任务。
 [Benny](../automations/benny/README.md) 包含 3 个独立配套技能及 2 份提示模板，默认关闭。未注册 Slack 触发器或启用外部操作。
@@ -37,7 +37,7 @@ poteto-mode 使用原版插件标志和黄色界面配置，具体显示取决�
 | [no-comments](../skills/no-comments/SKILL.md) | 显式 | 可调用 comment-sicko 做只读审查，无法独立复核时会说明 |
 | [no-prose](../skills/no-prose/SKILL.md) | 显式 | 盲测需要独立环境，缺少隔离时只做有依据的对照 |
 | [poteto-help](../skills/poteto-help/SKILL.md) | 显式 | 提供技能索引和工作流程入口 |
-| [poteto-mode](../skills/poteto-mode/SKILL.md) | 显式 | 已接入 22 个工作流程，实际委派取决于宿主能力及授权 |
+| [poteto-mode](../skills/poteto-mode/SKILL.md) | 显式 | 已接入 23 个工作流程，实际委派取决于宿主能力及授权 |
 | [principle-attack-the-premise](../skills/principle-attack-the-premise/SKILL.md) | 显式 | 保留原工作方法，已检查格式及链接 |
 | [principle-boundary-discipline](../skills/principle-boundary-discipline/SKILL.md) | 显式 | 保留原工作方法，已检查格式及链接 |
 | [principle-build-the-lever](../skills/principle-build-the-lever/SKILL.md) | 显式 | 保留原工作方法，已检查格式及链接 |

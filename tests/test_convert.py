@@ -50,7 +50,7 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(mode.count("](../principle-"), 24)
         self.assertIn("confirmation boundary", mode)
         self.assertNotIn("Use any MCP tool", mode)
-        self.assertEqual(sum("/playbooks/" in p for p in self.output), 22)
+        self.assertEqual(sum("/playbooks/" in p for p in self.output), 23)
         self.assertIn(b".agents/skills/", self.output["skills/create-verification-skill/SKILL.md"])
 
     def test_source_mismatch(self):

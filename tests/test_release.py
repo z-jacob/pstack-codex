@@ -18,7 +18,7 @@ MODE = ROOT / "skills/poteto-mode"
 class Coverage(unittest.TestCase):
     def test_scenario_inventories(self):
         cases = (("skill", (ROOT / "skills").glob("*/SKILL.md"), 60),
-                 ("workflow", (MODE / "playbooks").glob("*.md"), 22))
+                 ("workflow", (MODE / "playbooks").glob("*.md"), 23))
         for kind, paths, count in cases:
             with Path(__file__).with_name(kind + "-cases.tsv").open(encoding="utf8") as stream:
                 scenarios = list(csv.reader(stream, delimiter="\t"))[1:]
@@ -112,6 +112,16 @@ class Preferences(unittest.TestCase):
                                  "--path", "src/🙂.tsx", "--path", "src/样本.ts", "--path", "b.py")
         self.assertEqual(result["typescript_paths"], ["src/🙂.tsx", "src/样本.ts"])
         self.assertEqual(result["worker_limit"], 0)
+
+    def test_project_layer(self):
+        self.run_helper("set", "--approval", "step", "--model", "feature=one")
+        flags = ("--project", str(self.home))
+        self.run_helper(*flags, "set", "--budget", "large", "--model", "bug-fix=two")
+        self.run_helper("set", "--parallelism", "2")
+        merged = self.run_helper(*flags, "show")
+        self.assertEqual(merged["models"], {"feature": "one", "bug-fix": "two"})
+        self.assertEqual((merged["parallelism"], merged["budget"]), (2, "large"))
+        self.assertEqual(self.run_helper(*flags, "reset"), self.run_helper("show"))
 
     def test_invalid_change_preserves_data(self):
         self.run_helper("set", "--budget", "small")

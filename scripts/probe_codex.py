@@ -111,12 +111,12 @@ def probe(exe, scope):
             raise ValueError(f"Skill discovery mismatch: missing {sorted(expected.keys()-set(found))}, errors {errors[:2]}")
     finally:
         # A short-lived helper can keep the temporary directory open on Windows.
-        for attempt in range(24):
+        for attempt in range(180):
             try:
                 shutil.rmtree(base)
                 break
             except OSError:
-                if attempt == 23:
+                if attempt == 179:
                     raise
                 time.sleep(0.25)
 

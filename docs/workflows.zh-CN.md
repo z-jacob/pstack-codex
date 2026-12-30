@@ -25,6 +25,7 @@ $poteto-mode 给资源检查工具增加命令预览。先只读检查，比较�
 | 管理长任务 | [恢复任务](../skills/poteto-mode/playbooks/session-pickup.md)、[安全暂停](../skills/poteto-mode/playbooks/pause-safely.md)、[限时自主执行](../skills/poteto-mode/playbooks/autonomous-run.md) |
 | 管理拉取请求 | [准备或创建 PR](../skills/poteto-mode/playbooks/opening-a-pr.md)、[跟进检查和评审](../skills/poteto-mode/playbooks/babysit.md)、[验证并按序合并](../skills/poteto-mode/playbooks/shipping.md) |
 | 处理一组改动 | [独立改动队列](../skills/poteto-mode/playbooks/autopilot-full.md)、[有依赖的 PR，禁止合并](../skills/poteto-mode/playbooks/autopilot-stack.md) |
+| 跨会话任务依赖与验收 | [长期编排](../skills/poteto-mode/playbooks/orchestrate.md) |
 | 回收空间 | [工作树审计与清理](../skills/poteto-mode/playbooks/worktree-cleanup.md) |
 
 ## 代理与模型

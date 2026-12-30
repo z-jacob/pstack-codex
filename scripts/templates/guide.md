@@ -6,7 +6,7 @@
 
 ## 2. 选择工作流程
 
-用 [poteto-mode](../../poteto-mode/SKILL.md) 描述结果、验收方法和操作范围。例如“只读调查资源检查失败，先给证据和两个方案，等我确认”。[工作流程索引](../../poteto-mode/SKILL.md#playbooks) 列出 22 种选择。
+用 [poteto-mode](../../poteto-mode/SKILL.md) 描述结果、验收方法和操作范围。例如“只读调查资源检查失败，先给证据和两个方案，等我确认”。[工作流程索引](../../poteto-mode/SKILL.md#playbooks) 列出 23 种选择。
 
 ## 3. 读懂代码
 

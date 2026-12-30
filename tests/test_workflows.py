@@ -27,8 +27,8 @@ class WorkflowTests(unittest.TestCase):
     def test_one_route_for_each_source(self):
         original = {p.name for p in (ROOT / "upstream/pstack" / workflows.PLAYBOOKS).glob("*.md")}
         routes = re.findall(r"^\| \[.+?\]\(playbooks/([a-z-]+\.md)\) \|", self.mode, re.M)
-        self.assertCountEqual(routes, original)
-        self.assertEqual(len(routes), 22)
+        self.assertCountEqual(routes, original | {"orchestrate.md"})
+        self.assertEqual(len(routes), 23)
         for filename in routes:
             text = self.files[workflows.PLAYBOOKS + filename].decode()
             self.assertIn("../SKILL.md#confirmation-and-scope", text)
@@ -59,6 +59,8 @@ class WorkflowTests(unittest.TestCase):
                          {"agents/poteto-agent.toml", "agents/comment-sicko.toml"})
         for name in workflows.AGENTS:
             fields = tomllib.loads(self.files["agents/" + name + ".toml"].decode())
+            if name == "comment-sicko":
+                self.assertEqual(fields.pop("sandbox_mode"), "read-only")
             self.assertEqual(set(fields), {"name", "description", "developer_instructions"})
             self.assertEqual(fields["name"], name)
             self.assertTrue(fields["description"].strip())

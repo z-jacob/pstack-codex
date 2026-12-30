@@ -1,5 +1,7 @@
 [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'Medium')]
 param(
+    [ValidateNotNullOrEmpty()][string]$Project,
+    [switch]$AllowShadow,
     [ValidateNotNullOrEmpty()][string]$CodexHome,
     [switch]$Preview,
     [switch]$ReplaceConflicts,

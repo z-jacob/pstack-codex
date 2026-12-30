@@ -1,10 +1,14 @@
 # pstack-codex
 
-**当前发行版 0.15.51-r1**　[安装、实测结果和限制](docs/release-r1.zh-CN.md) · [中文使用指南](skills/poteto-help/references/guide.md) · [偏好设置](skills/poteto-mode/references/preferences.md)
+**本地构建 0.15.51-r2**　[插件与项目安装、编排、验证和自动更新](docs/release-r2.zh-CN.md) · [中文使用指南](skills/poteto-help/references/guide.md) · [偏好设置](skills/poteto-mode/references/preferences.md)
 
-本工程用于将 [pstack 0.15.51](https://github.com/cursor/plugins/tree/21a2ea88a5d73022a8f8079f6a710399e343113b/pstack) 适配到 Codex。已生成 [60 个技能](skills/)，本机已完成[个人安装验收](docs/installation.zh-CN.md)。各项限制见[转换报告](docs/conversion-report.md)。
+本工程用于将 [pstack 0.15.51](https://github.com/cursor/plugins/tree/21a2ea88a5d73022a8f8079f6a710399e343113b/pstack) 适配到 Codex。已生成 [60 个技能](skills/)，旧版的实测记录见[个人安装验收](docs/installation.zh-CN.md)。各项限制见[转换报告](docs/conversion-report.md)。
 
 本机测试结果见[兼容性报告](docs/compatibility.md)。
+
+## 安装方式
+
+轻量插件包只提供技能及其资源。项目级安装使用项目根目录下的 .agents/skills。个人版可安装受管工具、代理和独立的 Benny 包。请先看 [r2 使用说明](docs/release-r2.zh-CN.md)，避免重复安装。维护者可查看[逐文件适配清单](docs/upstream-coverage.md)。
 
 ## 管理工具
 
@@ -54,7 +58,7 @@ python -B -m unittest discover -s tests -v
 ## 阅读入口
 
 - [poteto-help](skills/poteto-help/SKILL.md) 按任务查找技能。
-- [poteto-mode](skills/poteto-mode/SKILL.md) 提供 22 个工作流程和 24 条工程原则。详见[工作流程与代理说明](docs/workflows.zh-CN.md)。
+- [poteto-mode](skills/poteto-mode/SKILL.md) 提供 23 个工作流程和 24 条工程原则。详见[工作流程与代理说明](docs/workflows.zh-CN.md)。
 - [architect](skills/architect/SKILL.md) 用于先比较两种设计，再按约定等待确认。
 - [setup-pstack](skills/setup-pstack/SKILL.md) 默认处理会话偏好，可按要求保存用户偏好，不设置全局模型。
 

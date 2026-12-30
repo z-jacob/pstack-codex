@@ -80,6 +80,8 @@ def render_guides(root, output, slash):
     text = text.replace("# Bugbot triage\n", "# Bugbot triage\n\nFollow the [review rules](review-triage.md). "
                         "Do not post or resolve a thread without explicit authorization.\n", 1)
     output[key] = text.encode()
+    output[TOOLS + "orchestrate.py"] = (TEMPLATES / "orchestrate.py").read_bytes()
+    output[TOOLS + "check_plan.py"] = (TEMPLATES / "check_plan.py").read_bytes()
     output[TOOLS + "preferences.py"] = (TEMPLATES / "preferences.py").read_bytes()
     output["skills/make-bot-ui/tools/mock.html"] = (TEMPLATES / "mock.html").read_bytes()
     output[MODE + "references/preferences.md"] = (template("preferences") + "\n").encode()
@@ -124,6 +126,7 @@ def render(root, lock, output):
     roles = {Path(p).stem for p in lock["files"] if p.startswith("pstack/agents/")}
     if roles != set(AGENTS) or len(roles) != lock["counts"]["agents"]:
         raise ValueError("Agent list differs from the lock")
+    expected.add("orchestrate")  # Local extension, separate from the locked upstream count.
     routes = ["| Workflow | Use when the goal is to |", "| --- | --- |"]
     for slug, title, trigger, body in sections():
         if slug not in expected:
@@ -148,9 +151,9 @@ def render(root, lock, output):
         brief = template(name)
         output[MODE + f"references/{name}.md"] = (brief + "\n").encode()
         instructions = brief + "\n\n" + worker
-        # Keep native role fields minimal. Model and permissions come from the host.
+        sandbox = 'sandbox_mode = "read-only"\n' if name == "comment-sicko" else ""
         toml = (f'name = "{name}"\ndescription = {json.dumps(desc)}\n'
-                f"developer_instructions = '''\n{instructions}'''\n")
+                f"{sandbox}developer_instructions = '''\n{instructions}'''\n")
         if tomllib.loads(toml)["developer_instructions"] != instructions:
             raise ValueError(f"Invalid native agent instructions: {name}")
         output[f"agents/{name}.toml"] = toml.encode()

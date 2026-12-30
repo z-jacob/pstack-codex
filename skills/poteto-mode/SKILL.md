@@ -11,7 +11,7 @@ Start with the user's goal and an observable success check. Treat the user's con
 
 Read [pstack preferences](references/preferences.md) before choosing a workflow. The user's current scope overrides defaults. For targeted .ts or .tsx changes, consult [TypeScript guidance](../typescript-best-practices/SKILL.md) only on those files.
 
-- **Plan only or plan first.** Read [multi-phase plan](playbooks/multi-phase-plan.md), inspect read-only and present the plan. Stop before implementation, including prototype work or delegated edits.
+- **Plan only or plan first.** Read [multi-phase plan](playbooks/multi-phase-plan.md), inspect read-only and present the plan. Stop before implementation, including prototype work or delegated edits. For machine-checkable plans use [check_plan.py](tools/check_plan.py) with one JSON object containing goal and tasks. Each task has a string id, arrays for depends and files, acceptance, rollback and optional boolean approval.
 - **Step by step.** Track the approved unit and its acceptance check. Show the proposed files, approach and risks before changes. Wait for explicit confirmation. Execute just that unit, verify it, then stop. A later “continue” releases the next agreed unit only. Time passing is never consent.
 - **Normal execution.** Work within the authorized request. For a pause or cancellation, stop dispatching and follow [pause safely](playbooks/pause-safely.md). A request for status or clarification does not grant more scope.
 
@@ -43,6 +43,7 @@ Choose the narrowest matching row. Read that local file before acting and track 
 | [Autopilot full](playbooks/autopilot-full.md) | Coordinate independent changes from build to a permitted merge |
 | [Autopilot stack](playbooks/autopilot-stack.md) | Prepare related PRs for review without merging |
 | [Worktree cleanup](playbooks/worktree-cleanup.md) | Audit worktrees or reclaim explicitly approved resources |
+| [Orchestrate](playbooks/orchestrate.md) | Coordinate a resumable program with dependencies and independent acceptance |
 
 For a review, use [interrogate](../interrogate/SKILL.md) to reproduce findings. For writing use [technical-writing](../technical-writing/SKILL.md) or [unslop](../unslop/SKILL.md). Keep review-only requests read-only.
 

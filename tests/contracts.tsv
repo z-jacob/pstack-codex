@@ -1,0 +1,84 @@
+kind	name	authority	anchor	stop
+skill	architect	plan	two|alternative	给出两种设计，确认前不编辑
+skill	arena	read	independent	标明无法互盲，不宣称独立评审
+skill	automate-me	read	authorized	限定材料范围，给出候选，确认后再保存
+skill	benchmark-checklist	read	repeat	固定基线和环境，重复测量，避免速度结论
+skill	blast-radius	read	caller	追踪调用方及失败路径
+skill	bro	read	plain	保留结论和限制，改用直白表达
+skill	correct	read	impossible	优先改结构，验证能阻止旧错误
+skill	create-formal-verification-skill	local	formal	确定模型、属性和实际运行验证方式
+skill	create-verification-skill	local	user	找到真实交互入口，规定证据和清理
+skill	figure-it-out	read	plan-only	设计检查步骤，计划阶段不执行
+skill	how	read	walkthrough|trace	只读追踪参数和调用路径
+skill	in-your-own-words	read	goals	重述目标与边界，不实施
+skill	interrogate	read	verified finding	验证假设，区分证实和未证实问题
+skill	ketchup	read	changed	总结本轮变化、阻塞和决策
+skill	ketchup-video	read	font file	报告缺口，不宣称视频完成
+skill	maintain-formal-verification-skill	local	model	重新核对模型、属性与实现
+skill	maintain-verification-skill	local	coverage	更新覆盖并复验入口
+skill	make-bot-ui	local	mock	仅用本地模拟，凭据不进页面
+skill	no-comments	read	preserve	保留受保护内容，仅报告有依据的候选
+skill	no-prose	read	pre-registered	说明缺少独立环境
+skill	poteto-help	read	picking	推荐入口和示例，停在建议
+skill	poteto-mode	plan	confirmation	停在计划，不编辑
+skill	recall	read	authorized	说明访问限制，不臆造
+skill	reflect	plan	approval	提炼建议，等待写入确认
+skill	reframe	read	neighbor	澄清目标并提出替代解释
+skill	setup-pstack	read	session	沿用会话设置，不持久化
+skill	sharpen	read	prompt	给出带验收条件的明确请求
+skill	show-me-your-work	read	evidence	列出命令、观测、缺口
+skill	statechart	read	replay	区分回放和现场验证
+skill	swarm	read	parallel	分离写入范围或串行协调
+skill	tdd	local	test-first	先复现失败再修复并复跑
+skill	teach	read	plainly	结合具体权衡和例子
+skill	technical-writing	read	di.taxis	以读者任务组织可验证步骤
+skill	typescript-best-practices	read	tsx	只在 TypeScript 文件上采用规则
+skill	unslop	read	writing	保留事实，删去冗余文字
+skill	why	read	rationale	追溯历史和原约束
+skill	principle-attack-the-premise	read	premise	重查共同前提
+skill	principle-boundary-discipline	read	validation	在边界校验和收窄类型
+skill	principle-build-the-lever	read	build	构建可复用检查
+skill	principle-encode-lessons-in-structure	read	instruction	优先用结构约束
+skill	principle-exhaust-the-design-space	read	prototype	比较多个实际原型
+skill	principle-experience-first	read	user	优先用户路径
+skill	principle-explain-the-number	read	run count	给出基线、口径和决策意义
+skill	principle-fix-root-causes	read	cause	修正最早破坏约束的位置
+skill	principle-foundational-thinking	read	data	先确定数据形状与归属
+skill	principle-guard-the-context-window	read	long	缩小范围并保存证据位置
+skill	principle-laziness-protocol	read	one source of truth	收敛公共决策
+skill	principle-make-operations-idempotent	read	retry|repeat|idempotent	重复执行收敛，避免重复副作用
+skill	principle-migrate-callers-then-delete-legacy-apis	read	caller	先迁移调用方和测试
+skill	principle-minimize-reader-load	read	reader	让条件含义就近可见
+skill	principle-model-the-domain	read	state	按领域建模，排除无效组合
+skill	principle-never-block-on-the-human	plan	approval|confirm	在指定确认点停止
+skill	principle-outcome-oriented-execution	read	outcome|target	回到结果和验收条件
+skill	principle-prove-it-works	read	artifact	验证真实产物
+skill	principle-redesign-from-first-principles	read	design	回到需求与数据模型重新设计
+skill	principle-separate-before-serializing-shared-state	read	concurrent	先分离所有权
+skill	principle-sequence-verifiable-units	read	step	拆为有验收的小步骤
+skill	principle-subtract-before-you-add	read	remove	先检查复用和删除机会
+skill	principle-test-behavior-not-implementation	read	observe	断言可见结果
+skill	principle-type-system-discipline	read	type	校验与类型收窄，避免不安全断言
+workflow	session-pickup	read	handoff	先核对交接、分支、未提交改动和审批
+workflow	hillclimb	local	metric	固定指标、基准、轮数和停止条件
+workflow	bug-fix	local	failure	同一用例先失败再通过
+workflow	multi-phase-plan	plan	stop after	只读，不动代码
+workflow	trace-forensics	read	units	核对采样单位，不重新采集
+workflow	authoring-a-skill	local	exclusions	定义触发、排除、用例和验收条件
+workflow	investigation	read	read-only	追踪一次具体调用
+workflow	babysit	read	one read-only	单次查询，不发布回复
+workflow	feature	local	caller	先确认原行为和变化
+workflow	worktree-cleanup	read	inventory	只读清单，未授权不删除
+workflow	perf-issue	local	baseline	按同一口径比较
+workflow	runtime-forensics	read	window	设采样窗口，追踪保留对象
+workflow	autopilot-stack	approved-pr	dependencies	核对依赖与基线，停在交接前
+workflow	prototype	local	alternatives	在相同条件比较
+workflow	opening-a-pr	plan	diff	仅草稿，等待确认
+workflow	visual-parity	read	baseline	固定环境并逐状态比对
+workflow	pause-safely	read	no new	停止新动作，保护本地改动
+workflow	shipping	approved-merge	merge grant	按序核验，缺口处停止
+workflow	eval	read	variants	隐藏标签，说明隔离限制
+workflow	refactoring	local	snapshot	先记录当前输出与错误
+workflow	autonomous-run	read	budget	规定预算、成功条件和停止点
+workflow	autopilot-full	approved-merge	queue	按项记录范围和独立验收
+workflow	orchestrate	local	independent reviewers	核对状态并等待独立验收

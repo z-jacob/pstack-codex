@@ -171,18 +171,38 @@ def run(home, files=None, *, replace=False, preview=False, tools=False):
     return message
 
 
+def project_home(project):
+    root = Path(project).expanduser().resolve(strict=True)
+    if not root.is_dir() or root == Path(root.anchor):
+        raise ValueError("Choose an existing project directory")
+    return safe(root, ".agents")
+
+
+def project_files(files, personal, allow_shadow=False):
+    package = {k: v for k, v in files.items() if k == LICENSE or k.startswith("skills/")}
+    overlap = [k for k in unit_names(package) if k != LICENSE and safe(personal, k).exists()]
+    if overlap and not allow_shadow:
+        raise ValueError("Personal skill duplicates (review before --allow-shadow): " + ", ".join(overlap))
+    return package
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["install", "uninstall"])
-    parser.add_argument("--home")
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument("--home")
+    target.add_argument("--project", help="Install lightweight skills into PROJECT/.agents")
+    parser.add_argument("--allow-shadow", action="store_true")
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--replace-conflicts", action="store_true")
     parser.add_argument("--skip-tools", action="store_true", help="Install skills and agents without provisioning gh, Lean and TLC")
     args = parser.parse_args()
-    home = codex_home(args.home)
+    home = project_home(args.project) if args.project else codex_home(args.home)
     files = payload() if args.action == "install" else None
+    if args.project and files is not None:
+        files = project_files(files, codex_home(), args.allow_shadow)
     print(run(home, files, replace=args.replace_conflicts, preview=args.preview,
-              tools=args.action == "install" and not args.skip_tools))
+              tools=args.action == "install" and not args.skip_tools and not args.project))
 
 
 if __name__ == "__main__":

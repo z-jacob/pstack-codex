@@ -75,7 +75,7 @@ def render(root, lock, output):
             raise ValueError(f"Missing Benny dependency: {name}")
     mapping = {"README.md": "README.md", "FOR_AGENTS.md": "FOR_AGENTS.md",
                "skills/setup-benny/SKILL.md": "setup.md", "preview.py": "preview.py",
-               "examples/issue.json": "issue.json"}
+               "ledger.py": "ledger.py", "examples/issue.json": "issue.json"}
     for name in sorted(set(upstream) | set(mapping)):
         text = ((TEMPLATES / mapping[name]).read_text("utf8") if name in mapping
                 else adapt(name, upstream[name]))

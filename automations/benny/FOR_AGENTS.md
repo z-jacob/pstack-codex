@@ -15,3 +15,7 @@ This pack is dormant. Read [setup](skills/setup-benny/SKILL.md) for configuratio
 ## Handoff
 
 Use [triage prompt](templates/triage-automation-prompt.md) and [reproduction prompt](templates/reproduce-automation-prompt.md) as separate drafts. Fill in the approved configuration path and map the triggering service's verified event fields. No direct webhook receiver, persistent queue, event subscription or login is created by the pack. If unavailable, leave the drafts disabled. Report exactly which steps were verified and which still require a live adapter.
+
+## Durable coordinator
+
+Use [ledger.py](ledger.py) with a private database outside checkouts per workspace. Claim the job/channel/root timestamp before processing. For each separately authorized effect, prepare a stable operation with a destination reference before writing. Only a fresh committed prepare permits one attempt. Read back the result and verify with evidence. Block ambiguous writes and reconcile them without repeating. Complete after all operations have been reconciled. After interruption, confirm all previous writers stopped before explicit recover. Never store secrets or report bodies. See [ledger usage](README.md#ledger).

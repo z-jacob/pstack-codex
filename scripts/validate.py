@@ -94,12 +94,14 @@ def check_project(root):
                 raise ValueError(f"Unexpected invocation policy: {name}")
         if name.startswith("agents/"):
             agent = tomllib.loads(data.decode())
+            if name == "agents/comment-sicko.toml" and agent.get("sandbox_mode") != "read-only":
+                raise ValueError("Reviewer requires read-only sandbox")
             if agent["name"] != Path(name).stem or not all(agent.get(k) for k in ("description", "developer_instructions")):
                 raise ValueError(f"Invalid agent: {name}")
     return files
 
 
-def check_installed(home, files, root=ROOT):
+def check_installed(home, files, root=ROOT, project=False):
     from manage import STATE, BENNY, TOOLS, read_state, check_state, unit_names, install_files
     if safe(home, STATE + "/transaction").exists():
         raise ValueError("Incomplete installation transaction")
@@ -108,6 +110,9 @@ def check_installed(home, files, root=ROOT):
         raise ValueError(f"No installation receipt in {home}")
     check_state(home, state)
     package = install_files(root, files)
+    if project:
+        from manage import LICENSE
+        package = {k: v for k, v in package.items() if k == LICENSE or k.startswith("skills/")}
     if set(state["units"]) - {TOOLS} != set(unit_names(package)):
         raise ValueError("Installed unit list differs from current package")
     for name, data in package.items():
@@ -138,6 +143,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--installed", action="store_true", help="Also verify deployed files and original backups")
     parser.add_argument("--workflow-tools", action="store_true", help="Smoke-test the two Node CLI entrypoints offline")
+    parser.add_argument("--project", help="Verify lightweight project installation")
     parser.add_argument("--home", help="Check the installation under this Codex home")
     parser.add_argument("--tools", action="store_true", help="Verify installed files and run local gh, Lean, Lake and TLC version/help checks")
     args = parser.parse_args()
@@ -148,7 +154,14 @@ def main():
           f"{sum(p.startswith('automations/') and p.endswith('/SKILL.md') for p in files)} dormant Benny skills, "
           f"{sum('/playbooks/' in p for p in files)} workflows, {sum(p.startswith('agents/') for p in files)} agents")
     target = ROOT
-    if args.installed or args.home or args.tools:
+    if args.project:
+        from manage import project_home
+        if args.home or args.installed or args.tools:
+            parser.error("Use --project alone or with --workflow-tools")
+        target = project_home(args.project)
+        check_installed(target, files, project=True)
+        print(f"OK project skills: {target}")
+    elif args.installed or args.home or args.tools:
         from manage import codex_home
         home = codex_home(args.home)
         check_installed(home, files)
