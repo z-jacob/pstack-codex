@@ -17,19 +17,20 @@ jobs:
     env:
       PYTHONUTF8: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '24.15.0'
+          package-manager-cache: false
       - run: python -m pip install -r requirements.txt
       - id: compare
         run: python -B scripts/upstream_check.py --report upstream-diff.md --output "$env:GITHUB_OUTPUT" --prepare-pr
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: upstream-report
@@ -41,7 +42,7 @@ jobs:
           git add -N -- upstream skills agents automations/benny docs .codex-plugin/plugin.json
           git diff --binary --output=candidate.patch -- upstream upstream.lock.json LICENSE skills agents automations/benny docs .codex-plugin/plugin.json
           if ($LASTEXITCODE) { exit 1 }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: steps.compare.outputs.changed == 'true'
         with:
           name: candidate
@@ -55,19 +56,19 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: candidate
           path: .cache
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: upstream-report
           path: .cache
       - run: git apply --check .cache/candidate.patch && git apply .cache/candidate.patch
-      - uses: peter-evans/create-pull-request@v7
+      - uses: peter-evans/create-pull-request@v8
         with:
           branch: automation/pstack-upstream
           title: "chore: 更新经验证的 pstack 上游快照"

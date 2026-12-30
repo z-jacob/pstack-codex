@@ -36,6 +36,16 @@ def installer_yaml():
     return modules
 
 
+def source_bytes(name, data):
+    # Mirror the repository LF policy without touching pinned or generated assets.
+    if name == "LICENSE" or name.startswith("upstream/"):
+        return data
+    if name in BASE + PLUGIN or Path(name).suffix in {
+            ".py", ".ps1", ".md", ".ts", ".in", ".json", ".tsv", ".html", ".yml", ".yaml"}:
+        return data.replace(b"\r\n", b"\n")
+    return data
+
+
 def contents(root):
     files = check_project(root)
     lock = json.loads((root / "upstream.lock.json").read_bytes())
@@ -47,7 +57,7 @@ def contents(root):
         names.update(p.relative_to(root).as_posix() for p in root.glob(pattern)
                      if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc")
     for name in names:
-        files[name] = safe(root, name).read_bytes()
+        files[name] = source_bytes(name, safe(root, name).read_bytes())
     files.update(installer_yaml())
     return files
 

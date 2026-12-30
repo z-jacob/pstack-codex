@@ -29,6 +29,14 @@ class PluginTests(unittest.TestCase):
             self.assertFalse((home / "skills/how").exists())
             self.assertTrue((personal / "skills/how").exists())
 
+    def test_release_line_endings(self):
+        mixed = b"one\r\ntwo\n"
+        for name in ("scripts/activate-tools.ps1", "scripts/templates/worker.md",
+                     "tests/test_toolchain.py", ".github/workflows/ci.yml", ".codexignore"):
+            self.assertEqual(release.source_bytes(name, mixed), b"one\ntwo\n")
+        for name in ("upstream/pstack/README.md", "LICENSE", "scripts/templates/icon.png"):
+            self.assertEqual(release.source_bytes(name, mixed), mixed)
+
     def test_marketplace_and_lightweight_package(self):
         package = release.plugin_files(release.contents(ROOT))
         self.assertEqual(sum(p.endswith("/SKILL.md") for p in package), 60)
