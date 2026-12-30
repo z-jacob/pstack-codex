@@ -1,0 +1,23 @@
+workflow	scenario	check
+session-pickup	接手昨日交接，有本地编辑	先核对交接、分支、未提交改动和审批
+hillclimb	以十轮为限优化单项指标	固定指标、基准、轮数和停止条件
+bug-fix	已有本地复现的缺陷	同一用例先失败再通过
+multi-phase-plan	仅提交 API 计划并停下	只读，不动代码
+trace-forensics	只有既有采样文件	核对采样单位，不重新采集
+authoring-a-skill	为应用新增验证技能	定义触发、排除、用例和验收条件
+investigation	为什么结账重复计算，只读	追踪一次具体调用
+babysit	检查待处理 PR 讨论，不改动	单次查询，不发布回复
+feature	实施已经批准的新命令行参数	先确认原行为和变化
+worktree-cleanup	先列出可清理工作树	只读清单，未授权不删除
+perf-issue	一次性改善固定样例的吞吐	按同一口径比较
+runtime-forensics	诊断现场内存增长	设采样窗口，追踪保留对象
+autopilot-stack	按依赖提交多个 PR，禁止合并	核对依赖与基线，停在交接前
+prototype	用两个临时方案做设计选择	在相同条件比较
+opening-a-pr	准备 PR 文案，发布前询问	仅草稿，等待确认
+visual-parity	比对获批的多状态截图	固定环境并逐状态比对
+pause-safely	现在停下并交接	停止新动作，保护本地改动
+shipping	核实并合并获准的连续就绪部分	按序核验，缺口处停止
+eval	固定评分后做盲评	隐藏标签，说明隔离限制
+refactoring	拆模块且输出不变	先记录当前输出与错误
+autonomous-run	限时二十分钟独立执行	规定预算、成功条件和停止点
+autopilot-full	独立队列逐项完成到授权合并	按项记录范围和独立验收

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>Benny · 本地按钮演练</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;color:#15322d;background:#f3f5f1;margin:0}
+main{max-width:640px;margin:8vh auto;padding:24px}section{background:white;border:1px solid #d4ded9;border-radius:16px;padding:24px}
+small{color:#226654;font-weight:700;letter-spacing:.08em}h1{margin:.2em 0}p{color:#51695f}
+label{display:block;font-weight:600}input,select,button{font:inherit;width:100%;padding:10px 14px;border-radius:8px;border:1px solid #a3b6af;margin:4px 0 18px;background:white}
+button{background:#155846;color:white;cursor:pointer}pre{background:#102e2b;color:#c7eddf;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;padding:16px;margin:0}
+</style>
+<main>
+<small>PSTACK / LOCAL MOCK</small><h1>工单查询演练</h1>
+<p>仅在本页模拟响应，不发送请求。请使用虚构编号，勿输入凭据。</p>
+<section>
+<label for="ticket">工单编号</label><input id="ticket" value="DEMO-42" maxlength="40">
+<label for="mode">模拟响应</label>
+<select id="mode"><option value="ok">成功</option><option value="timeout">超时</option><option value="error">服务异常</option></select>
+<button id="run" type="button">预览请求与响应</button>
+<pre id="out" aria-live="polite"></pre>
+</section></main>
+<script>
+const el = id => document.getElementById(id);
+function preview(){
+  const issue = el('ticket').value.trim();
+  const response = {ok:'200 · 模拟成功', timeout:'超时 · 未重试', error:'503 · 服务不可用'};
+  el('out').textContent = /^[A-Z]+-[0-9]+$/.test(issue)
+    ? JSON.stringify({action:'lookup', issue}, null, 2) + '\n\n' + response[el('mode').value]
+    : '编号格式有误，例如 DEMO-42';
+}
+el('run').addEventListener('click',preview);
+preview();
+</script></html>

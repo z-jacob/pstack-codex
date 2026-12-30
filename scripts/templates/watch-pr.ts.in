@@ -1,0 +1,78 @@
+// Node adapter for the locked upstream watch-pr engine. No package installation.
+import { parseArgs as parseOptions } from "node:util";
+{{imports}}
+
+const usage = `watch-pr [--owner OWNER --repo REPO] [--pr NUMBER]
+  --stack                         discover related open PRs
+  --queued-stack [--stack-prs N,N]  follow a fixed bottom-to-top queue
+  --status-only                   inspect once, without waiting for readiness
+  --interval SECONDS              poll interval (60)
+  --sweep-interval SECONDS        queue sweep interval (300)
+  --timeout SECONDS               polling deadline (0 disables it)
+  --max-query-errors N            consecutive failure budget (5)
+  --allow-draft                   ignore the draft gate
+  --pretty                        format a human-readable report
+Output: JSON (NDJSON while polling). No PR mutations.
+`;
+
+const flag = { type: "boolean" } as const;
+const value = { type: "string" } as const;
+
+export function parseArgs(argv: readonly string[]) {
+  const { values: args } = parseOptions({
+    args: [...argv], strict: true, allowPositionals: false,
+    options: {
+      owner: value, repo: value, pr: value, stack: flag, "queued-stack": flag,
+      "stack-prs": value, "status-only": flag, pretty: flag, "allow-draft": flag,
+      interval: value, "sweep-interval": value, timeout: value, "max-query-errors": value,
+    },
+  });
+  const queued = args["queued-stack"];
+  if (queued && args.stack) throw Error("--stack conflicts with --queued-stack");
+  if (args["stack-prs"] !== undefined && !queued) throw Error("--stack-prs requires --queued-stack");
+  const mode: T.WatchMode = queued ? "queued-stack" : args.stack ? "stack" : "single";
+  function number(text: string) {
+    if (!/^#?[0-9]+$/.test(text.trim())) throw Error("expected a positive PR number");
+    return parsePrNumber(Number(text.trim().replace(/^#/, "")));
+  }
+  const stackPrs = args["stack-prs"]?.split(",").map(number) ?? [];
+  if (new Set(stackPrs).size !== stackPrs.length) throw Error("duplicate PR in --stack-prs");
+  function seconds(name: "interval" | "sweep-interval" | "timeout", fallback: number) {
+    const raw = args[name];
+    if (raw === undefined) return fallback;
+    const n = Number(raw);
+    if (!raw.trim() || !Number.isFinite(n) || n < 0 ||
+        (name !== "timeout" && (n < 0.001 || n * 1000 > 2147483647)))
+      throw Error(`option '--${name} <seconds>' argument '${raw}' is invalid`);
+    return n;
+  }
+  const maxQueryErrors = Number(args["max-query-errors"] ?? 5);
+  if (!Number.isSafeInteger(maxQueryErrors) || maxQueryErrors < 1)
+    throw Error("--max-query-errors requires a positive integer");
+  return {
+    owner: args.owner ?? null, repo: args.repo ?? null,
+    pr: args.pr === undefined ? null : number(args.pr), mode, stackPrs,
+    statusOnly: !!args["status-only"], pretty: !!args.pretty,
+    polling: {
+      interval: seconds("interval", 60), sweepInterval: seconds("sweep-interval", 300),
+      timeout: seconds("timeout", 0), maxQueryErrors, allowDraft: !!args["allow-draft"],
+    },
+  };
+}
+
+{{runtime}}
+  if (argv.includes("--help") || argv.includes("-h")) {
+    runtime.stdout(usage);
+    return 0;
+  }
+  let options: ReturnType<typeof parseArgs>;
+  try {
+    options = parseArgs(argv);
+  } catch (error) {
+    runtime.stderr("error: " + (error instanceof Error ? error.message : String(error)) + "\n");
+    return 64;
+  }
+{{dispatch}}
+
+if (import.meta.main === undefined) throw Error("Use Node.js 24.15 or later");
+if (import.meta.main) process.exitCode = await main(process.argv.slice(2));

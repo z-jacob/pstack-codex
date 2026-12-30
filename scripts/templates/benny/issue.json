@@ -1,0 +1,42 @@
+{
+  "trigger": {
+    "source_channel_id": "CEXAMPLE",
+    "message_ts": "1700000000.123456",
+    "thread_ts": ""
+  },
+  "parent": {
+    "channel": "CEXAMPLE",
+    "ts": "1700000000.123456",
+    "live": true,
+    "permalink": "https://example.invalid/reports/1"
+  },
+  "triage": {
+    "classification": "bug",
+    "dedupe": "none",
+    "clearly_broken": true,
+    "still_live": true,
+    "tracker_ready": true,
+    "compensation_available": true
+  },
+  "verdicts": [
+    {
+      "channel": "CEXAMPLE",
+      "thread_ts": "1700000000.123456",
+      "ts": "1700000010.000001",
+      "user": "UEXAMPLE",
+      "text": "Confirmed in the example build.\n[benny:bug]"
+    }
+  ],
+  "repro": {
+    "claimed": false,
+    "existing_fix": false,
+    "adapter_ready": true,
+    "feature_mapped": true,
+    "baseline_ui_passes": 2,
+    "media_confirmed": true,
+    "rejection_window_clear": true,
+    "root_cause_proven": true,
+    "within_budget": true,
+    "patched_ui_passes": 0
+  }
+}
