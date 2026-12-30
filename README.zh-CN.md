@@ -1,6 +1,6 @@
 # pstack-codex
 
-**本地构建 0.15.51-r2**　[插件与项目安装、编排、验证和自动更新](docs/release-r2.zh-CN.md) · [中文使用指南](skills/poteto-help/references/guide.md) · [偏好设置](skills/poteto-mode/references/preferences.md)
+**当前版本 0.15.51-r3**　[插件与项目安装、编排、验证和自动更新](docs/release-r3.zh-CN.md) · [中文使用指南](skills/poteto-help/references/guide.md) · [偏好设置](skills/poteto-mode/references/preferences.md)
 
 本工程用于将 [pstack 0.15.51](https://github.com/cursor/plugins/tree/21a2ea88a5d73022a8f8079f6a710399e343113b/pstack) 适配到 Codex。已生成 [60 个技能](skills/)，旧版的实测记录见[个人安装验收](docs/installation.zh-CN.md)。各项限制见[转换报告](docs/conversion-report.md)。
 
@@ -8,7 +8,7 @@
 
 ## 安装方式
 
-轻量插件包只提供技能及其资源。项目级安装使用项目根目录下的 .agents/skills。个人版可安装受管工具、代理和独立的 Benny 包。请先看 [r2 使用说明](docs/release-r2.zh-CN.md)，避免重复安装。维护者可查看[逐文件适配清单](docs/upstream-coverage.md)。
+轻量插件包只提供技能及其资源。项目级安装使用项目根目录下的 .agents/skills。个人版可安装受管工具、代理和独立的 Benny 包。请先看 [r3 使用说明](docs/release-r3.zh-CN.md)，避免重复安装。维护者可查看[逐文件适配清单](docs/upstream-coverage.md)。
 
 ## 管理工具
 

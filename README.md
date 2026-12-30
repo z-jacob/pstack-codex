@@ -1,6 +1,6 @@
 # pstack-codex
 
-[Windows and plugin packages 0.15.51-r2](docs/release-r2.zh-CN.md). Extract the ZIP and run `pwsh -NoProfile -File .\install.ps1 -Preview` before installing.
+[Windows and plugin packages 0.15.51-r3](docs/release-r3.zh-CN.md). Extract the ZIP and run `pwsh -NoProfile -File .\install.ps1 -Preview` before installing.
 
 Codex adaptation, initially based on [pstack v0.15.51](https://github.com/cursor/plugins/tree/21a2ea88a5d73022a8f8079f6a710399e343113b/pstack). See [中文说明](README.zh-CN.md).
 

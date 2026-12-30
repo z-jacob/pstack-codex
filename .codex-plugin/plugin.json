@@ -1,6 +1,6 @@
 {
   "name": "pstack-codex",
-  "version": "0.15.51-r2",
+  "version": "0.15.51-r3",
   "description": "Engineering workflows for Codex with task routing and explicit verification.",
   "license": "MIT",
   "skills": "./skills/",
